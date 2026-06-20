@@ -13,7 +13,7 @@ const mastery = (entries: Array<[string, number]>): Map<string, TopicMastery> =>
 describe('rankTopics', () => {
   it('prioritizes low mastery + high exam weight first', () => {
     const ranked = rankTopics(mastery([['t1', 0.9], ['t2', 0.2], ['t3', 0.9]]), topics);
-    expect(ranked[0].topicId).toBe('t2'); // weight 3, low mastery -> highest priority
+    expect(ranked[0]!.topicId).toBe('t2'); // weight 3, low mastery -> highest priority
   });
 
   it('is deterministic with a stable id tie-break', () => {
