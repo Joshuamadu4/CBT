@@ -1,6 +1,6 @@
 // src/replay.test.ts
 import { describe, it, expect } from 'vitest';
-import { replayMastery, DEFAULT_MASTERY, type Question, type Answer } from './index';
+import { replayMastery, DEFAULT_MASTERY, type Question, type Answer, type TopicMastery } from './index';
 
 const questions = new Map<string, Question>([
   ['q1', { id: 'q1', topicId: 't1', difficulty: 'medium' }],
@@ -32,5 +32,15 @@ describe('replayMastery', () => {
   it('skips answers whose question is unknown', () => {
     const m = replayMastery([a('ghost', true, 1)], questions);
     expect(m.size).toBe(0);
+  });
+
+  it('carries forward seeded state without mutating the seed map', () => {
+    const seed = new Map<string, TopicMastery>([
+      ['t1', { topicId: 't1', score: 0.8, updatedAt: 0, attempts: 5 }],
+    ]);
+    const m = replayMastery([a('q1', true, 10)], questions, seed);
+    expect(m.get('t1')!.attempts).toBe(6); // 5 seeded + 1 new
+    expect(m.get('t1')!.score).toBeGreaterThan(0.8); // correct answer raised it from the seed
+    expect(seed.get('t1')!.attempts).toBe(5); // seed map untouched
   });
 });

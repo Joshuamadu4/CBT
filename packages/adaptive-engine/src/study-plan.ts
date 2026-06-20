@@ -1,5 +1,5 @@
 // src/study-plan.ts
-import { DEFAULT_MASTERY } from './replay';
+import { DEFAULT_MASTERY } from './types';
 import type { Topic, TopicMastery } from './types';
 
 export interface PlanItem {

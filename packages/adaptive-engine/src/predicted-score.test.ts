@@ -31,4 +31,12 @@ describe('predictedScore', () => {
   it('returns 0 for empty topics', () => {
     expect(predictedScore(mastery([['t1', 1]]), [])).toBe(0);
   });
+
+  it('returns 0 when total exam weight is zero', () => {
+    const zeroWeight: Topic[] = [
+      { id: 't1', subjectId: 's1', name: 'A', examWeight: 0 },
+      { id: 't2', subjectId: 's1', name: 'B', examWeight: 0 },
+    ];
+    expect(predictedScore(mastery([['t1', 1], ['t2', 1]]), zeroWeight)).toBe(0);
+  });
 });

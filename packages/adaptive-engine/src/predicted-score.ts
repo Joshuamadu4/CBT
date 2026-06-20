@@ -1,5 +1,5 @@
 // src/predicted-score.ts
-import { DEFAULT_MASTERY } from './replay';
+import { DEFAULT_MASTERY } from './types';
 import type { Topic, TopicMastery } from './types';
 
 export const JAMB_MAX = 400;

@@ -33,3 +33,6 @@ export const DIFFICULTY_WEIGHT: Record<Difficulty, number> = {
   medium: 1,
   hard: 1.5,
 };
+
+/** Starting mastery score for a topic with no recorded attempts. */
+export const DEFAULT_MASTERY = 0.3;

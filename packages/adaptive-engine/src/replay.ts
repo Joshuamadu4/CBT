@@ -1,8 +1,7 @@
 // src/replay.ts
 import { updateMastery } from './mastery';
+import { DEFAULT_MASTERY } from './types';
 import type { Question, Answer, TopicMastery } from './types';
-
-export const DEFAULT_MASTERY = 0.3;
 
 export function replayMastery(
   answers: Answer[],

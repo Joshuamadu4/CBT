@@ -12,6 +12,6 @@ export function dueTopics(masteries: TopicMastery[], now: number): string[] {
   return masteries
     .map((m) => ({ topicId: m.topicId, due: nextReviewAt(m) }))
     .filter((x) => x.due <= now)
-    .sort((a, b) => a.due - b.due)
+    .sort((a, b) => a.due - b.due || a.topicId.localeCompare(b.topicId))
     .map((x) => x.topicId);
 }
