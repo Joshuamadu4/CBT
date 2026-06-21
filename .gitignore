@@ -1,3 +1,9 @@
 node_modules/
 dist/
 .superpowers/
+
+# supabase
+supabase/.branches
+supabase/.temp
+.env
+.env.local
