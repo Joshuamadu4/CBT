@@ -15,16 +15,20 @@ insert into questions (id, topic_id, stem, options, answer, status) values
 
 -- Act as user A and insert an attempt.
 set local role authenticated;
+-- This Supabase build's auth.uid() reads the singular request.jwt.claim.sub GUC;
+-- set both the singular and plural forms so the test is robust across versions.
+set local request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111';
 set local request.jwt.claims = '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated"}';
 insert into attempts (student_id, question_id, chosen, correct, elapsed_ms)
   values ('11111111-1111-1111-1111-111111111111', '55555555-5555-5555-5555-555555555555', '2', true, 1200);
 select is( (select count(*)::int from attempts), 1, 'user A sees their own attempt' );
 
--- attempts is append-only: update must affect zero rows (no UPDATE policy).
-update attempts set chosen = '1';
-select is( (select count(*)::int from attempts where chosen = '1'), 0, 'attempts cannot be updated by users' );
+-- attempts is append-only: the authenticated role has neither an UPDATE grant
+-- nor an UPDATE policy, so an update is rejected outright (42501).
+select throws_ok( $$ update attempts set chosen = '1' $$, '42501' );
 
 -- Switch to user B: must NOT see user A's attempt.
+set local request.jwt.claim.sub = '22222222-2222-2222-2222-222222222222';
 set local request.jwt.claims = '{"sub":"22222222-2222-2222-2222-222222222222","role":"authenticated"}';
 select is( (select count(*)::int from attempts), 0, 'user B cannot see user A attempts' );
 
